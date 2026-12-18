@@ -141,7 +141,106 @@ document.getElementById("dashboardMessage").innerText="Your "+course+" mock test
 <h2>Teacher / Admin Module</h2>
 <p>Teachers can manage courses, subjects and mock test questions.</p>
 </section>
+<!-- MOCK TEST MODULE -->
 
+<section id="mocktest">
+<h2>Online Mock Test</h2>
+<p>Select your course and attempt the practice test.</p>
+
+<div class="login">
+
+<h3 id="question">Question 1: What is a computer?</h3>
+
+<div id="options"></div>
+
+<p id="progress">Question 1 of 15</p>
+
+<button class="btn" onclick="nextQuestion()">Next Question</button>
+
+<button class="btn" onclick="submitTest()">Submit Test</button>
+
+<h3 id="result"></h3>
+
+</div>
+</section>
+
+<script>
+const questions = [
+{q:"What is a computer?",o:["Electronic device","Vehicle","Furniture","Machine part"],a:0},
+{q:"Which is the brain of computer?",o:["Monitor","CPU","Mouse","Keyboard"],a:1},
+{q:"Which is an input device?",o:["Monitor","Printer","Keyboard","Speaker"],a:2},
+{q:"Full form of CPU?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],a:0},
+{q:"Which is an operating system?",o:["Windows","HTML","Google","Keyboard"],a:0},
+{q:"Which language is used for web pages?",o:["HTML","C","SQL","Python"],a:0},
+{q:"Which is a database language?",o:["SQL","CSS","HTML","Paint"],a:0},
+{q:"Which device displays output?",o:["Mouse","Monitor","Scanner","Keyboard"],a:1},
+{q:"Which is an example of software?",o:["Mouse","CPU","MS Word","Monitor"],a:2},
+{q:"Which number system uses 0 and 1?",o:["Decimal","Binary","Octal","Roman"],a:1},
+{q:"Which is used to browse websites?",o:["Browser","Compiler","Calculator","Notepad"],a:0},
+{q:"What is RAM?",o:["Temporary memory","Printer","Permanent storage","Input device"],a:0},
+{q:"Which is a programming language?",o:["Python","Windows","Google","Chrome"],a:0},
+{q:"Which device is used to print?",o:["Scanner","Printer","Mouse","Monitor"],a:1},
+{q:"What does URL stand for?",o:["Uniform Resource Locator","Universal Record Link","User Reference Location","Uniform Read Link"],a:0}
+];
+
+let current=0;
+let score=0;
+let answers=Array(questions.length).fill(null);
+let finished=false;
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("question").innerText=
+"Question "+(current+1)+": "+q.q;
+
+document.getElementById("progress").innerText=
+"Question "+(current+1)+" of "+questions.length;
+
+let html="";
+q.o.forEach((option,i)=>{
+html+=`<label style="display:block;text-align:left;margin:12px">
+<input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""} style="width:auto">
+${String.fromCharCode(65+i)}. ${option}
+</label>`;
+});
+document.getElementById("options").innerHTML=html;
+}
+
+function saveAnswer(){
+let selected=document.querySelector('input[name="answer"]:checked');
+if(selected) answers[current]=Number(selected.value);
+}
+
+function nextQuestion(){
+if(finished)return;
+saveAnswer();
+if(current<questions.length-1){
+current++;
+showQuestion();
+}else{
+document.getElementById("progress").innerText=
+"Last question reached. Submit your test.";
+}
+}
+
+function submitTest(){
+if(finished)return;
+saveAnswer();
+score=0;
+answers.forEach((answer,i)=>{
+if(answer===questions[i].a)score++;
+});
+finished=true;
+document.getElementById("question").innerText="Test Completed!";
+document.getElementById("options").innerHTML="";
+document.getElementById("progress").innerText="Your Result";
+document.getElementById("result").innerText=
+"Your Score: "+score+" / "+questions.length+
+" | Percentage: "+Math.round(score/questions.length*100)+"%";
+}
+ 
+showQuestion();
+</script>
 <footer>
 <p>© 2026 PREP AI | AI Mock Test & Adaptive Assessment Platform</p>
 <p>Smart Learning for Better Performance</p>
