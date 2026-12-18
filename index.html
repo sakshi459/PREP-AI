@@ -75,7 +75,68 @@ footer{background:#171b46;color:white;text-align:center;padding:25px}
 <p id="message"></p>
 </div>
 </section>
+<section id="dashboard">
+<h2>Student Dashboard</h2>
+<p>Welcome to your learning dashboard!</p>
 
+<div class="cards">
+
+<div class="card">
+<h3>My Profile</h3>
+<p>View your student account details.</p>
+</div>
+
+<div class="card">
+<h3>Select Course</h3>
+<select id="course">
+<option value="">Choose Your Course</option>
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Com</option>
+<option>B.Sc</option>
+<option>B.A.</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Select Subject</h3>
+<select id="subject">
+<option value="">Choose Subject</option>
+<option>Computer Fundamentals</option>
+<option>Programming in C</option>
+<option>Database Management System</option>
+<option>Mathematics</option>
+<option>Business Studies</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Mock Test</h3>
+<p>Practice course-based MCQ questions.</p>
+<button class="btn" onclick="startTest()">Start Test</button>
+</div>
+
+<div class="card">
+<h3>My Results</h3>
+<p>Check your test performance and progress.</p>
+</div>
+
+</div>
+<p id="dashboardMessage"></p>
+</section>
+
+<script>
+function startTest(){
+let course=document.getElementById("course").value;
+let subject=document.getElementById("subject").value;
+
+if(!course || !subject){
+document.getElementById("dashboardMessage").innerText="Please select your course and subject first.";
+}else{
+document.getElementById("dashboardMessage").innerText="Your "+course+" mock test for "+subject+" is ready!";
+}
+}
+</script>
 <section>
 <h2>Teacher / Admin Module</h2>
 <p>Teachers can manage courses, subjects and mock test questions.</p>
