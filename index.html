@@ -1,15 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PREPAI - AI Mock Test Platform</title>
-    <link rel = "stylesheet" href = "style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREP AI | Smart Learning Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7ff;color:#202344}
+header{background:#171b46;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#8ea3ff}
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+.hero{text-align:center;padding:85px 20px;background:linear-gradient(135deg,#20245d,#6559bd);color:white}
+.hero h1{font-size:43px;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.7;margin-bottom:25px}
+.btn{background:#879bff;color:#10163d;border:0;padding:13px 25px;border-radius:7px;font-weight:bold;cursor:pointer;margin:5px}
+.btn:hover{background:white}
+section{padding:55px 8%;text-align:center}
+h2{margin-bottom:25px;color:#292d66}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.card{background:white;padding:28px;border-radius:12px;width:250px;box-shadow:0 4px 18px #20234415}
+.card h3{margin-bottom:12px;color:#4d51a0}
+.card p{line-height:1.6;color:#666}
+.login{background:white;max-width:400px;margin:25px auto;padding:25px;border-radius:12px;box-shadow:0 4px 18px #20234415}
+input,select{width:100%;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:6px}
+footer{background:#171b46;color:white;text-align:center;padding:25px}
+#message{margin-top:12px;color:green}
+</style>
 </head>
 <body>
-    <h1>Welcome to PREPAI</h1>
-    <h2>AI Mock Test & Adaptive Assessment Platform</h2>
-    <p>Prepare. Practice. Perform.</p>
-    <script src = "script.js"></script>
+
+<header>
+<div class="logo">✦ PREP AI</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#courses">Courses</a>
+<a href="#login">Login</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to PREP AI</h1>
+<p>AI Mock Interview & Adaptive Assessment Platform</p>
+<p>Prepare Smart. Practice Better. Perform Better.</p>
+<button class="btn" onclick="document.getElementById('login').scrollIntoView()">Get Started</button>
+</div>
+
+<section id="features">
+<h2>Our Features</h2>
+<div class="cards">
+<div class="card"><h3>Mock Tests</h3><p>Practice interactive course-based mock tests.</p></div>
+<div class="card"><h3>Adaptive Assessment</h3><p>Assess your learning through different difficulty levels.</p></div>
+<div class="card"><h3>AI Mock Interview</h3><p>Practice interview questions and improve confidence.</p></div>
+<div class="card"><h3>Performance Report</h3><p>View your test results and track your progress.</p></div>
+</div>
+</section>
+
+<section id="courses">
+<h2>Available Courses</h2>
+<div class="cards">
+<div class="card"><h3>BCA</h3><p>Bachelor of Computer Applications</p></div>
+<div class="card"><h3>BBA</h3><p>Bachelor of Business Administration</p></div>
+<div class="card"><h3>B.Com</h3><p>Bachelor of Commerce</p></div>
+<div class="card"><h3>B.Sc</h3><p>Bachelor of Science</p></div>
+</div>
+</section>
+
+<section id="login">
+<h2>Student Login</h2>
+<div class="login">
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="password" placeholder="Enter Password">
+<button class="btn" onclick="login()">Login</button>
+<p id="message"></p>
+</div>
+</section>
+
+<section>
+<h2>Teacher / Admin Module</h2>
+<p>Teachers can manage courses, subjects and mock test questions.</p>
+</section>
+
+<footer>
+<p>© 2026 PREP AI | AI Mock Test & Adaptive Assessment Platform</p>
+<p>Smart Learning for Better Performance</p>
+</footer>
+
+<script>
+function login(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+if(email && password){
+document.getElementById("message").innerText="Demo Login Submitted Successfully!";
+}else{
+document.getElementById("message").innerText="Please enter email and password.";
+}
+}
+</script>
+
 </body>
 </html>
