@@ -374,6 +374,95 @@ document.getElementById("message").innerText="Please enter email and password.";
 }
 }
 </script>
+<!-- AI MOCK INTERVIEW MODULE -->
 
+<section id="interview">
+<h2>AI Mock Interview</h2>
+<p>Practice interview questions and improve your confidence.</p>
+
+<div class="login">
+
+<h3>Interview Practice</h3>
+
+<p id="interviewQuestion">
+Question 1: Tell me about yourself.
+</p>
+
+<textarea id="interviewAnswer"
+placeholder="Write your interview answer here..."
+style="width:100%;height:120px;padding:12px;margin:15px 0;border:1px solid #ccc;border-radius:6px;">
+</textarea>
+
+<button class="btn" onclick="nextInterview()">Next Question</button>
+
+<button class="btn" onclick="submitInterview()">Submit Answer</button>
+
+<p id="interviewFeedback"></p>
+
+</div>
+</section>
+
+<script>
+
+const interviewQuestions = [
+"Tell me about yourself.",
+"What are your strengths?",
+"Why did you choose your course?",
+"What are your career goals?",
+"Why should we select you?"
+];
+
+let interviewIndex = 0;
+
+function nextInterview(){
+
+let answer = document.getElementById("interviewAnswer").value.trim();
+
+if(!answer){
+document.getElementById("interviewFeedback").innerText =
+"Please write your answer first.";
+return;
+}
+
+if(interviewIndex < interviewQuestions.length - 1){
+
+interviewIndex++;
+
+document.getElementById("interviewQuestion").innerText =
+"Question "+(interviewIndex+1)+": "+
+interviewQuestions[interviewIndex];
+
+document.getElementById("interviewAnswer").value = "";
+
+document.getElementById("interviewFeedback").innerText = "";
+
+}else{
+
+document.getElementById("interviewFeedback").innerText =
+"You have completed all interview questions!";
+
+}
+
+}
+
+function submitInterview(){
+
+let answer = document.getElementById("interviewAnswer").value.trim();
+
+if(!answer){
+
+document.getElementById("interviewFeedback").innerText =
+"Please enter your answer.";
+
+}else{
+
+document.getElementById("interviewFeedback").innerText =
+"Answer submitted successfully! Keep practicing to improve your interview skills.";
+
+}
+
+}
+
+</script>
 </body>
 </html>
