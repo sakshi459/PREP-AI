@@ -241,6 +241,123 @@ document.getElementById("result").innerText=
  
 showQuestion();
 </script>
+ <!-- ADAPTIVE ASSESSMENT MODULE -->
+
+<section id="adaptive">
+<h2>AI Adaptive Assessment</h2>
+<p>Choose your difficulty level and test your knowledge.</p>
+
+<div class="login">
+
+<h3>Select Difficulty Level</h3>
+
+<select id="difficulty">
+<option value="">Choose Level</option>
+<option value="Easy">Easy</option>
+<option value="Medium">Medium</option>
+<option value="Hard">Hard</option>
+</select>
+
+<button class="btn" onclick="startAssessment()">Start Assessment</button>
+
+<div id="assessmentArea" style="display:none;margin-top:20px">
+<h3 id="adaptiveQuestion"></h3>
+<div id="adaptiveOptions"></div>
+<button class="btn" onclick="checkAssessment()">Submit Answer</button>
+<p id="adaptiveResult"></p>
+</div>
+
+</div>
+</section>
+
+<script>
+const assessmentQuestions = {
+Easy: [
+{q:"Which device is used to type text?",o:["Keyboard","Monitor","Printer"],a:0},
+{q:"Which is an input device?",o:["Mouse","Speaker","Monitor"],a:0}
+],
+Medium: [
+{q:"Which language is used to manage databases?",o:["SQL","HTML","CSS"],a:0},
+{q:"Which memory is temporary?",o:["RAM","ROM","Hard Disk"],a:0}
+],
+Hard: [
+{q:"Which SQL command retrieves data?",o:["SELECT","DELETE","DROP"],a:0},
+{q:"Which data structure follows FIFO?",o:["Queue","Stack","Tree"],a:0}
+]
+};
+
+let adaptiveLevel="";
+let adaptiveIndex=0;
+let adaptiveScore=0;
+
+function startAssessment(){
+adaptiveLevel=document.getElementById("difficulty").value;
+
+if(!adaptiveLevel){
+document.getElementById("adaptiveResult").innerText=
+"Please select a difficulty level.";
+return;
+}
+
+adaptiveIndex=0;
+adaptiveScore=0;
+
+document.getElementById("assessmentArea").style.display="block";
+showAdaptiveQuestion();
+}
+
+function showAdaptiveQuestion(){
+let q=assessmentQuestions[adaptiveLevel][adaptiveIndex];
+
+document.getElementById("adaptiveQuestion").innerText=
+"Question "+(adaptiveIndex+1)+": "+q.q;
+
+let html="";
+q.o.forEach((option,i)=>{
+html+=`<label style="display:block;text-align:left;margin:12px">
+<input type="radio" name="adaptiveAnswer" value="${i}" style="width:auto">
+${option}
+</label>`;
+});
+
+document.getElementById("adaptiveOptions").innerHTML=html;
+document.getElementById("adaptiveResult").innerText="";
+}
+
+function checkAssessment(){
+let selected=document.querySelector('input[name="adaptiveAnswer"]:checked');
+
+if(!selected){
+document.getElementById("adaptiveResult").innerText=
+"Please select an answer.";
+return;
+}
+
+let q=assessmentQuestions[adaptiveLevel][adaptiveIndex];
+
+if(Number(selected.value)===q.a){
+adaptiveScore++;
+}
+
+adaptiveIndex++;
+
+if(adaptiveIndex<assessmentQuestions[adaptiveLevel].length){
+showAdaptiveQuestion();
+}else{
+let nextLevel=adaptiveScore===2?
+(adaptiveLevel==="Easy"?"Medium":adaptiveLevel==="Medium"?"Hard":"Hard"):
+"Practice "+adaptiveLevel+" level again";
+
+document.getElementById("adaptiveQuestion").innerText=
+"Assessment Completed!";
+
+document.getElementById("adaptiveOptions").innerHTML="";
+
+document.getElementById("adaptiveResult").innerText=
+"Score: "+adaptiveScore+"/2 | Suggested Next Level: "+nextLevel;
+}
+}
+</script>
 <footer>
 <p>© 2026 PREP AI | AI Mock Test & Adaptive Assessment Platform</p>
 <p>Smart Learning for Better Performance</p>
