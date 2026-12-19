@@ -464,5 +464,51 @@ document.getElementById("interviewFeedback").innerText =
 }
 
 </script>
+ <!-- PERFORMANCE REPORT MODULE -->
+
+<section id="performance">
+<h2>Student Performance Report</h2>
+<p>Track your learning progress and assessment performance.</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Mock Test</h3>
+<p>15 Questions</p>
+<p>Practice Test Module</p>
+</div>
+
+<div class="card">
+<h3>Adaptive Assessment</h3>
+<p>Easy, Medium and Hard</p>
+<p>Difficulty Level</p>
+</div>
+
+<div class="card">
+<h3>Interview Practice</h3>
+<p>5 Questions</p>
+<p>Interview Progress</p>
+</div>
+
+<div class="card">
+<h3>Overall Progress</h3>
+<p id="progressStatus">Practice your tests to improve your performance.</p>
+</div>
+
+</div>
+
+<button class="btn" onclick="showReport()">View Performance Report</button>
+
+<p id="reportMessage"></p>
+</section>
+
+<script>
+function showReport(){
+
+document.getElementById("reportMessage").innerText =
+"Your performance report: Mock Test, Adaptive Assessment and Interview Practice modules are available. Keep practicing to improve your skills.";
+
+}
+</script>
 </body>
 </html>
